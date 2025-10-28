@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divina Adivinador</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .equipo-box {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.equipo-box img {
+  width: 160px;
+  height: 160px;
+  border-radius: 8px; /* cuadrado con esquinas suaves */
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+.equipo-box .titulo-equipo {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.equipo-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.equipo-box li {
+  font-size: 0.9rem;
+}
+
+
+body {
+    font-family: 'Poppins', sans-serif; /* <-- Fuente aplicada */
+    margin: 0;
+    padding: 0;
+    text-align: center; /* <-- TODO centrado */
+    background: url('ghh.jpeg') no-repeat center center; /* <-- Fondo aplicado */
+    background-size: cover;
+    background-attachment: fixed;
+    color: #ffffff;
+}
+.card {
+    background: none; 
+    box-shadow: none; 
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px auto;
+    max-width: 420px;
+}
+
+.hidden { display: none !important; }
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 18px;
+  margin: 5px;
+  color: white;
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+    
+#choices button {
+    background-image: linear-gradient(135deg, #4f46e5 0%, #a855f7 100%); /* Azul a Púrpura */
+    background-color: transparent; /*
+#choices button:hover {
+    /* Al pasar el ratón, se hace un poco más oscuro */
+    background-image: linear-gradient(145deg, #6249ff 0%, #9650ff 100%);
+    transform: translateY(-1px) scale(1.03); 
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+/* Estilo para el GIF del título (Limpio y correcto) */
+
+.title-gif {
+    max-width: 200px; 
+    height: auto; 
+    display: block; 
+    margin: 0 auto 10px auto; 
+}
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+}
+
+/* Deshabilitar botones después de responder */
+#choices button:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Colores de feedback */
+.correct { background:#22c55e !important; color:white !important; background-image: none !important; }
+.wrong { background:#ef4444 !important; color:white !important; background-image: none !important; }
+
+/* 4. COLORES CON DEGRADADO PARA BOTONES PRINCIPALES */
+/* Botón "Comenzar" */
+#start-btn {   background: #4f46e5; color: white; }
+/* Botón "Agregar Acertijo" */
+#add-btn { background: #f59e0b; color: white; }
+ 
+
+/* Inputs agregar */
+#add-screen input { padding: 8px; width: 90%; margin: 5px; border-radius: 6px; border: 1px solid #ccc; font-size:16px; color: #000;}
+
+/* Botones de acción (Guardar, Volver, Siguiente, Pista) */
+#save-btn, #back-btn, #next-btn, #hint-btn, #back-game-btn { 
+     background-image: linear-gradient(145deg, #7e34ff 0%, #d3a9ff 100%);
+    color: white; 
+}
+
+#start-screen {
+    min-height: 110vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    padding: 20px;
+    box-sizing: border-box;
+    max-width: 450px; 
+    margin: 0 auto;
+}
+
+
+#start-screen .logo {
+    font-size: 3em;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+#start-screen p { font-size: 1.5em; margin-bottom: 30px; }
+
+
+
+/* Pista */
+.hint {
+    background:#fff7ed;
+    border-left:4px solid #f59e0b;
+    padding:5px;
+    margin:5px;
+    border-radius:6px;
+    color:#000;
+}
+</style>
+</head>
+<body>
+    <!-- RECUADRO EQUIPO -->
+<div class="equipo-box">
+  <img src="foto.jpg" alt="Logo del equipo">
+  <h3>Equipo</h3>
+  <ul>
+    <li>Vasquez Mendez</li>
+    <li>Eymy Sánchez Silva</li>
+    <li> Alexander zapata</li>
+    <li> 3104</li>
+  </ul>
+</div>
+
+<!-- PANTALLA INICIO -->
+<div id="start-screen" class="card">
+    <img src="logo.png.gif" alt="Animación de inicio" class="title-gif"> 
+
+    <h1>✨Divina Adivinador✨</h1>
+    <p>¡Prueba tus acertijos! 🧠</p>
+    
+    <button id="start-btn">¡Comenzar!</button>
+    <button id="add-btn">Agregar Acertijo</button>
+</div>
+
+<!-- PANTALLA AGREGAR -->
+<div id="add-screen" class="card hidden">
+    <h2>Agregar nuevo acertijo</h2>
+    <input id="new-q" placeholder="Pregunta" />
+    <input id="new-a" placeholder="Respuesta correcta" />
+    <input id="new-w1" placeholder="Respuesta incorrecta 1" />
+    <input id="new-w2" placeholder="Respuesta incorrecta 2" />
+    <input id="new-hint" placeholder="Pista (opcional)" />
+    <h3>Acertijos guardados</h3>
+    <ul id="puzzle-list"></ul>
+
+    <br>
+    <button id="save-btn">Guardar</button>
+    <button id="back-btn">Volver</button>
+    <button id="reset-btn" style="background: #ef4444; color: white;">🚨 Restablecer Acertijos de Fábrica</button>
+</div>
+
+<!-- PANTALLA JUEGO -->
+<div id="game-screen" class="card hidden">
+    <div id="progress"></div>
+    <div id="question" style="font-weight:bold;"></div>
+    <div id="choices"></div>
+    <p id="message"></p>
+    <p id="hint" class="hint hidden"></p>
+    <p>Puntaje: <span id="score">0</span> | Vidas: <span id="lives">💖💖💖💖💖</span></p>
+    <button id="hint-btn">Mostrar pista</button>
+    <button id="next-btn" disabled>Siguiente</button>
+    <button id="back-game-btn">Volver al inicio</button>
+</div>
+
+<script>
+// --- DATOS INICIALES Y CARGA ---
+// 1. Lista de acertijos predeterminada (de fábrica)
+const initialPuzzles = JSON.parse(localStorage.getItem('puzzles')) || [
+  {q:'6+3=?', c:['8','9','10'], a:'9', hint:'Piensa en tus dedos'},
+  {q:'Vuelo sin alas, lloro sin ojos. ¿Qué soy?', c:['nube','sol','lluvia'], a:'nube', hint:'Está en el cielo'},
+  {q:'2,4,8,16...?', c:['24','32','30'], a:'32', hint:'Se duplica cada vez'},
+  {q:'Blanca por dentro, verde por fuera. Si quieres que te lo diga, espera.', c:['pera','manzana','plátano'], a:'pera', hint:'Es una fruta'},
+  {q:'Si cinco máquinas hacen cinco objetos en cinco minutos, ¿cuánto tiempo hace una máquina un objeto?', c:['1 minuto','5 minutos','10 minutos'], a:'5 minutos', hint:'Piensa en la proporción'},
+  {q:'Tiene agujas pero no pincha. ¿Qué es?', c:['reloj','erizo','pino'], a:'reloj', hint:'Mide el tiempo'},
+  {q:'Cuanto más quitas, más grande se vuelve. ¿Qué es?', c:['hoyo','caja','montaña'], a:'hoyo', hint:'Piensa en cavar'},
+  {q:'No es vivo, pero crece; no tiene boca, pero necesita agua. ¿Qué es?', c:['planta','fuego','nube'], a:'fuego', hint:'Consume oxígeno'},
+  {q:'Tiene llaves pero no abre puertas. ¿Qué es?', c:['piano','candado','mapa'], a:'piano', hint:'Se toca con las manos'},
+  {q:'Cuanto más lavo, más sucio se vuelve. ¿Qué es?', c:['agua','jabón','trapo'], a:'trapo', hint:'Se ensucia mientras limpia'},
+  {q:'Vuelo de noche, duermo en el día y cazo insectos. ¿Qué soy?', c:['murciélago','búho','lechuza'], a:'murciélago', hint:'Es nocturno'},
+  {q:'¿Qué número sigue en la secuencia 3, 6, 12, 24...?', c:['36','48','30'], a:'48', hint:'Se duplica cada vez'},
+  {q:'¿Cuál es el resultado de 7×8?', c:['54','56','64'], a:'56', hint:'Piensa en la tabla del 7'},
+  {q:'Tengo manos pero no puedo aplaudir. ¿Qué soy?', c:['reloj','persona','silla'], a:'reloj', hint:'Marca el tiempo'},
+  {q:'¿Qué pesa más: un kilo de hierro o un kilo de plumas?', c:['ninguno','el hierro','las plumas'], a:'ninguno', hint:'Pesan lo mismo'},
+  {q:'¿Qué número falta? 10, 20, 40, __, 160', c:['60','80','100'], a:'80', hint:'Se duplica'},
+  {q:'El padre de Ana tiene tres hijas: Lala, Lele y...?', c:['Lili','Lolo','Ana'], a:'Ana', hint:'Está en el enunciado'},
+  {q:'¿Cuántos meses tienen 28 días?', c:['1','12','6'], a:'12', hint:'Todos tienen al menos 28'},
+  {q:'Si 5x=20, ¿cuánto vale x?', c:['3','4','5'], a:'4', hint:'Divide ambos lados entre 5'},
+  {q:'¿Qué palabra se escribe incorrectamente en todos los diccionarios?', c:['equivocadamente','incorrectamente','error'], a:'incorrectamente', hint:'Piénsalo literal'}
+ 
+];
+
+
+
+// Función para cargar los datos (se ejecuta al inicio y al resetear)
+function loadPuzzles() {
+    if (localStorage.getItem('puzzles')) {
+        // Carga los acertijos que el usuario ha editado/añadido/eliminado
+        puzzles = JSON.parse(localStorage.getItem('puzzles'));
+    } else {
+        // Carga los acertijos iniciales y los guarda por primera vez
+        puzzles = [...initialPuzzles]; // Usa el spread para hacer una copia
+        localStorage.setItem('puzzles', JSON.stringify(puzzles));
+    }
+}
+loadPuzzles(); // Ejecuta la carga al iniciar
+
+let index=0, score=0, lives=5;
+
+// --- ELEMENTOS ---
+const startBtn=document.getElementById('start-btn');
+const addBtn=document.getElementById('add-btn');
+const saveBtn=document.getElementById('save-btn');
+const backBtn=document.getElementById('back-btn');
+const backGameBtn=document.getElementById('back-game-btn');
+const nextBtn=document.getElementById('next-btn');
+const hintBtn=document.getElementById('hint-btn');
+const resetBtn=document.getElementById('reset-btn'); // Nuevo elemento
+
+// --- EVENTOS ---
+startBtn.onclick = ()=>{ showScreen('game'); startGame(); };
+addBtn.onclick = ()=>{ showScreen('add'); updatePuzzleList(); }; 
+backBtn.onclick = ()=>{ showScreen('start'); };
+backGameBtn.onclick = ()=>{ showScreen('start'); };
+
+// Evento para el nuevo botón de reseteo
+resetBtn.onclick = resetToFactory;
+
+// Asignar función de guardar por defecto (añadir nuevo)
+saveBtn.onclick = addNewPuzzle;
+
+function addNewPuzzle(){Z
+    const q=document.getElementById('new-q').value.trim();
+    const a=document.getElementById('new-a').value.trim();
+    const w1=document.getElementById('new-w1').value.trim();
+    const w2=document.getElementById('new-w2').value.trim();
+    const h=document.getElementById('new-hint').value.trim();
+    if(q && a && w1 && w2){
+        let choices=[a,w1,w2];
+        choices.sort(()=>Math.random()-0.5); 
+        puzzles.push({q:q,c:choices,a:a,hint:h});
+        
+        localStorage.setItem('puzzles', JSON.stringify(puzzles));
+        
+        alert('Acertijo guardado');
+        document.getElementById('new-q').value='';
+        document.getElementById('new-a').value='';
+        document.getElementById('new-w1').value='';
+        document.getElementById('new-w2').value='';
+        document.getElementById('new-hint').value='';
+        
+        updatePuzzleList(); 
+    } else alert('Completa todos los campos');
+}
+
+// Función para restablecer todos los acertijos
+function resetToFactory() {
+    if(confirm('🚨 ADVERTENCIA: ¿Estás seguro de que quieres restablecer la lista de acertijos a la versión original de fábrica? Perderás todos los acertijos que hayas agregado o editado.'))
+        {
+        localStorage.removeItem('puzzles'); // Elimina los datos guardados
+        loadPuzzles(); // Vuelve a cargar la lista de fábrica y la guarda
+        alert('Acertijos restablecidos a la configuración de fábrica.');
+        updatePuzzleList();
+    }
+}
+
+// --- FUNCIONES DE GESTIÓN (Editar/Eliminar) ---
+function updatePuzzleList() {
+    const list = document.getElementById('puzzle-list');
+    list.innerHTML = '';
+    // Resetea la función de guardar a la original por si se estaba editando
+    saveBtn.onclick = addNewPuzzle;
+
+    puzzles.forEach((p, i) => {
+        const li = document.createElement('li');
+        li.style.textAlign = 'left';
+        li.style.marginTop = '10px';
+        li.style.borderBottom = '1px dashed #ccc';
+        li.style.paddingBottom = '5px';
+        li.style.fontSize = '14px';
+
+        const text = document.createElement('span');
+        text.textContent = p.q;
+        li.appendChild(text);
+
+        const btnContainer = document.createElement('div');
+        btnContainer.style.display = 'block'; 
+        btnContainer.style.marginTop = '5px';
+
+        // Botón Editar
+        const editBtn = document.createElement('button');
+        editBtn.textContent = '✏️ Editar';
+        editBtn.style.fontSize = '12px';
+        editBtn.style.padding = '5px 8px';
+        editBtn.style.marginRight = '5px';
+        editBtn.style.background = '#4f46e5';
+        editBtn.style.color = 'white';
+        editBtn.onclick = () => {
+            document.getElementById('new-q').value = p.q;
+            document.getElementById('new-a').value = p.a;
+            
+            const incorrectas = p.c.filter(c => c.toLowerCase() !== p.a.toLowerCase());
+            document.getElementById('new-w1').value = incorrectas[0] || '';
+            document.getElementById('new-w2').value = incorrectas[1] || '';
+            
+            document.getElementById('new-hint').value = p.hint || '';
+            
+            alert(`Editando: ${p.q}`);
+
+            saveBtn.onclick = () => {
+                const q = document.getElementById('new-q').value.trim();
+                const a = document.getElementById('new-a').value.trim();
+                const w1 = document.getElementById('new-w1').value.trim();
+                const w2 = document.getElementById('new-w2').value.trim();
+                const h = document.getElementById('new-hint').value.trim();
+                if(q && a && w1 && w2){
+                    let choices = [a, w1, w2];
+                    choices.sort(()=>Math.random()-0.5);
+                    puzzles[i] = {q, c:choices, a, hint:h};
+                    localStorage.setItem('puzzles', JSON.stringify(puzzles)); 
+                    
+                    alert('Acertijo actualizado. Vuelve a la pantalla inicial.');
+                    document.getElementById('new-q').value='';
+                    document.getElementById('new-a').value='';
+                    document.getElementById('new-w1').value='';
+                    document.getElementById('new-w2').value='';
+                    document.getElementById('new-hint').value='';
+                    saveBtn.onclick = addNewPuzzle; 
+                    updatePuzzleList();
+                } else alert('Completa todos los campos');
+            }
+        }
+        btnContainer.appendChild(editBtn);
+
+        // Botón Eliminar
+        const delBtn = document.createElement('button');
+        delBtn.textContent = '🗑️ Eliminar';
+        delBtn.style.fontSize = '12px';
+        delBtn.style.padding = '5px 8px';
+        delBtn.style.background = '#ef4444';
+        delBtn.style.color = 'white';
+        delBtn.onclick = () => {
+            if(confirm(`¿Estás seguro de que quieres eliminar el acertijo: "${p.q}"?`)){
+                puzzles.splice(i, 1);
+                localStorage.setItem('puzzles', JSON.stringify(puzzles)); 
+                alert('Acertijo eliminado.');
+                updatePuzzleList();
+            }
+        }
+        btnContainer.appendChild(delBtn);
+        
+        li.appendChild(btnContainer);
+        list.appendChild(li);
+    });
+}
+
+
+function showScreen(scr){
+    const hintElement = document.getElementById('hint');
+    
+    // ✅ OCULTAR y LIMPIAR el elemento de la pista al cambiar de pantalla
+    hintElement.classList.add('hidden');
+    hintElement.textContent = ''; // Limpiar el contenido para evitar fantasmas de texto
+    
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('add-screen').classList.add('hidden');
+    document.getElementById('game-screen').classList.add('hidden');
+    
+    if(scr==='start') document.getElementById('start-screen').classList.remove('hidden');
+    else if(scr==='add') document.getElementById('add-screen').classList.remove('hidden');
+    else if(scr==='game') document.getElementById('game-screen').classList.remove('hidden');
+}
+
+
+function startGame(){
+    score=0; lives=5; index=0;
+    puzzles.sort(()=>Math.random()-0.5); 
+    updateStats();
+    showQ();
+}
+
+function showQ(){
+    const q=puzzles[index];
+    document.getElementById('message').textContent='';
+    document.getElementById('hint').classList.add('hidden'); 
+    
+    document.getElementById('question').textContent=q.q;
+
+    const cDiv=document.getElementById('choices');
+    cDiv.innerHTML='';
+    nextBtn.disabled=true;
+
+    q.c.sort(()=>Math.random()-0.5); 
+
+    q.c.forEach(ch=>{
+        const b=document.createElement('button');
+        b.textContent=ch;
+        b.onclick=()=>check(ch);
+        cDiv.appendChild(b);
+    });
+
+    document.getElementById('progress').textContent = `Pregunta ${index+1} de ${puzzles.length}`;
+    hintBtn.style.display = q.hint ? 'inline-block' : 'none';
+}
+
+function check(ans){
+    const q = puzzles[index];
+    const msg = document.getElementById('message');
+
+    document.querySelectorAll('#choices button').forEach(b => b.disabled = true);
+
+    if(ans.toLowerCase() === q.a.toLowerCase()){
+        score += 10;
+        msg.textContent = '✅ Correcto!';
+        msg.className='correct';
+    } else {
+        lives--;
+        msg.textContent = '❌ Incorrecto. La respuesta correcta era: ' + q.a;
+        msg.className='wrong';
+        if(lives <= 0){
+            alert('¡Has perdido todas tus vidas! Puntaje final: '+score);
+            showScreen('start');
+            return;
+        }
+    }
+    updateStats();
+    nextBtn.disabled=false;
+}
+
+nextBtn.onclick = ()=>{
+    index++;
+    if (index >= puzzles.length) {
+        alert('¡Juego terminado! Puntaje: ' + score);
+        showScreen('start');
+        index = 0; // 🔹 Reinicia el contador por si agregas más acertijos luego
+    } else {
+        document.getElementById('hint').classList.add('hidden'); // 🔹 Oculta la pista al pasar
+        document.getElementById('hint').textContent = ''; // 🔹 Limpia el texto de la pista
+        showQ();
+    }
+}
+
+
+hintBtn.onclick = ()=>{
+    document.getElementById('hint').textContent='💡 Pista: '+puzzles[index].hint;
+    document.getElementById('hint').classList.remove('hidden');
+}
+
+function updateStats(){
+    document.getElementById('score').textContent = score;
+    let hearts='';
+    for(let i=0;i<lives;i++){ hearts+='💖'; }
+    document.getElementById('lives').textContent = hearts;
+}
+
+// INICIA EN PANTALLA INICIO
+showScreen('start');
+</script>
+</body>
+</html>
+
+
